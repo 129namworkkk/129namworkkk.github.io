@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phan Hoang Nam · Bioinformatics</title>
+<meta name="description" content="Phan Hoang Nam, MSc student at National Taiwan University working on genomics, single-cell and spatial transcriptomics, molecular dynamics and virtual cell models of cancer.">
+<meta property="og:title" content="Phan Hoang Nam · Bioinformatics">
+<meta property="og:description" content="Genomics, single-cell and spatial transcriptomics, molecular dynamics and virtual cell models of cancer.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="nav">
+<div class="wrap">
+<a class="logo" href="#top">NAM PHAN<b>.</b></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav aria-label="Sections" id="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#path">Experience</a><a href="#pubs">Papers</a><a href="#notes">Notes</a><a href="#contact">Contact</a></nav>
+<a class="btn solid" href="#contact">Get in touch</a>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="stage"><div class="bigword" id="bigword" aria-hidden="true"></div><div class="portrait" id="portrait"></div></div>
+<div class="wrap">
+<div class="htext">
+<p class="hello"><span class="line"><span id="greeting"></span></span></p>
+<h1 class="disp"><span class="line l2"><span id="name1"></span></span><span class="line l3"><span id="name2"></span></span></h1>
+<p class="role" id="role"></p>
+<p class="lead" id="lead"></p>
+<div class="row"><a class="btn solid" href="#work">See my work</a><a class="btn ghost" id="cvbtn" href="#" download>Download CV</a></div>
+</div>
+<ul class="stats quiet" id="facts"></ul>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band about" id="about">
+<div class="wrap two">
+<div class="rv"><h2 class="disp" id="aboutTitle"></h2><div id="aboutText"></div></div>
+<div class="steps rv" id="steps"></div>
+</div>
+</section>
+
+<section class="band" id="work">
+<div class="wrap">
+<div class="workhead rv"><h2 class="disp">Selected<br><span>work.</span></h2><div class="counter" id="counter" aria-hidden="true"></div></div>
+<div class="work rv" id="worklist"></div>
+</div>
+</section>
+
+<section class="band" id="path">
+<div class="wrap two">
+<div class="rv"><h2 class="disp">Where I've<br><span>been.</span></h2><div class="tl" id="timeline"></div></div>
+<div class="rv">
+<p class="sub">Data I work with</p><div class="tools" id="dataTypes" style="margin-bottom:36px"></div>
+<p class="sub">Tools</p><div class="tools" id="tools"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pubs">
+<div class="wrap">
+<h2 class="disp rv">Papers<br><span>so far.</span></h2>
+<div class="rv" id="pubList" style="border-top:1px solid var(--line)"></div>
+<p class="sub" style="margin-top:44px">Conference</p>
+<div id="confList" style="border-top:1px solid var(--line)"></div>
+<p class="sub" style="margin-top:44px">Scholarships</p>
+<div id="schList" style="border-top:1px solid var(--line)"></div>
+<p class="sub" style="margin-top:44px">Outside the lab</p>
+<p id="outside" style="margin:0;color:#cfd5e2;max-width:70ch"></p>
+</div>
+</section>
+
+<section class="band" id="notes">
+<div class="wrap">
+<h2 class="disp rv">Paper<br><span>notes.</span></h2>
+<p class="rv" id="notesIntro" style="margin:-8px 0 32px;color:#cfd5e2;font-size:18px;max-width:60ch"></p>
+<div class="cards rv" id="cards"></div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap two">
+<div class="rv">
+<h2 class="disp" id="contactTitle"></h2>
+<p id="contactText" style="font-size:18px;color:#cfd5e2;max-width:52ch;margin:0"></p>
+<div class="clist" id="clist"></div>
+</div>
+<div aria-hidden="true"></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span id="copy"></span><a href="#top">Back to top</a></div></footer>
+<div class="preview" id="preview" aria-hidden="true"></div>
+
+<script src="content.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
