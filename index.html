@@ -20,7 +20,7 @@
 <div class="wrap">
 <a class="logo" href="#top">NAM PHAN<b>.</b></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
-<nav aria-label="Sections" id="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#path">Experience</a><a href="#pubs">Papers</a><a href="#notes">Notes</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections" id="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#virtual-cell">Virtual cell</a><a href="#path">Experience</a><a href="#pubs">Papers</a><a href="#notes">Notes</a><a href="#contact">Contact</a></nav>
 <a class="btn solid" href="#contact">Get in touch</a>
 </div>
 </header>
@@ -53,6 +53,44 @@
 <div class="wrap">
 <div class="workhead rv"><h2 class="disp">Selected<br><span>work.</span></h2><div class="counter" id="counter" aria-hidden="true"></div></div>
 <div class="work rv" id="worklist"></div>
+</div>
+</section>
+
+<section class="band" id="virtual-cell">
+<div class="wrap">
+<h2 class="disp rv" id="vcTitle"></h2>
+<p class="rv" id="vcIntro" style="margin:-8px 0 28px;color:var(--soft);font-size:18px;max-width:64ch"></p>
+<div class="vc rv" id="vcell">
+<div class="vc-stage">
+<canvas role="img" aria-label="Interactive simulation of an EGFR-driven lung cancer cell"></canvas>
+<div class="vc-tip" hidden></div>
+<p class="vc-hint">Click around the cell to release growth factor. Hover over parts to see what they are.</p>
+</div>
+<div class="vc-panel">
+<div class="vc-btns">
+<button class="btn solid" id="vcEGF" type="button">Add EGF</button>
+<button class="btn ghost" id="vcDrug" type="button" aria-pressed="false">Add osimertinib</button>
+<button class="btn ghost" id="vcPlay" type="button" aria-pressed="true">Pause</button>
+<button class="btn ghost" id="vcReset" type="button">Reset</button>
+</div>
+<label class="vc-slider" for="vcLevel"><span>EGFR expression <b id="vcLevelVal">100%</b></span><input type="range" id="vcLevel" min="10" max="100" value="100"></label>
+<div class="vc-state"><small>Cell state</small><p id="vcState">Quiet</p><span id="vcNote"></span></div>
+<dl class="vc-read">
+<div><dt>Active receptors</dt><dd id="vcActive">0 / 0</dd></div>
+<div><dt>Resistant receptors</dt><dd id="vcMut">0%</dd></div>
+<div class="vc-erk"><dt>ERK signal in the nucleus <b id="vcErkVal">0%</b></dt><dd><span id="vcErk"></span></dd></div>
+</dl>
+<ul class="vc-legend">
+<li><i style="background:#2A5C9A;border-radius:50%"></i>EGF</li>
+<li><i style="border:1.5px solid #D9822B;transform:rotate(30deg)"></i>Osimertinib</li>
+<li><i style="background:linear-gradient(90deg,#A9C9EE,#1F4F8F);border-radius:50%"></i>Kinase signal</li>
+<li><i style="border-top:2px solid #2F8C8C;height:0;margin-top:6px"></i>mRNA</li>
+<li><i style="border:1.5px solid #3D6E9E;border-radius:50%"></i>Protein</li>
+<li><i style="border:1.5px solid #D9822B;border-radius:50%"></i>Resistance mutation</li>
+</ul>
+<p class="note" id="vcNoteSmall"></p>
+</div>
+</div>
 </div>
 </section>
 
@@ -111,5 +149,6 @@
 
 <script src="content.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/virtual-cell.js"></script>
 </body>
 </html>

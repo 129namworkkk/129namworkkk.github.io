@@ -106,6 +106,13 @@ window.SITE = {
     }
   ],
 
+  // ---------- Virtual cell (mô phỏng tương tác) ----------
+  virtualCell: {
+    title: ["A virtual cell,", "in miniature."],
+    intro: "A toy model of an EGFR-driven lung cancer cell. Add growth factor and follow the signal from the receptor to the nucleus, where genes switch on and new protein is made. Then add osimertinib: the signal drops, and if you wait, a few receptors mutate and escape the drug.",
+    note: "Illustrative simulation built on simple rules, not a trained model or real data."
+  },
+
   // ---------- Kinh nghiệm (hiển thị kiểu LinkedIn) ----------
   // start / end: "YYYY-MM" hoặc "YYYY". end: "" nghĩa là đang làm (Present). Thời lượng tự tính.
   // logo: chữ viết tắt hiện trong ô vuông, hoặc đường dẫn ảnh logo, ví dụ "assets/img/ntu.png"

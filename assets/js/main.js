@@ -64,6 +64,9 @@ const dur = (a, b) => { const now = new Date(); const end = b ? months(b) + (b.i
   return [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo${m > 1 ? 's' : ''}` : ''].filter(Boolean).join(' '); };
 const logo = l => l && /\.(png|jpe?g|svg|webp)$/i.test(l) ? `<img src="${l}" alt="">` : (l || '');
 const span = (a, b) => `${fmt(a)} – ${fmt(b)} · ${dur(a, b)}`;
+set('vcTitle', two((S.virtualCell || {}).title || ['Virtual', 'cell.']));
+set('vcIntro', (S.virtualCell || {}).intro || '');
+set('vcNoteSmall', (S.virtualCell || {}).note || '');
 set('experience', (S.experience || []).map(e => `<div class="li-entry"><div class="li-logo" aria-hidden="true">${logo(e.logo)}</div><div class="li-body">
 <p class="li-role">${e.role}</p><p class="li-org">${e.org}${e.type ? ` · ${e.type}` : ''}</p><p class="li-meta">${span(e.start, e.end)}</p>${e.location ? `<p class="li-meta">${e.location}</p>` : ''}
 ${(e.points || []).length ? `<ul class="li-points">${e.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${(e.skills || []).length ? `<p class="li-skills"><b>Skills:</b> ${e.skills.join(' · ')}</p>` : ''}</div></div>`).join(''));
