@@ -109,8 +109,23 @@ window.SITE = {
   // ---------- Virtual cell (mô phỏng tương tác) ----------
   virtualCell: {
     title: ["A virtual cell,", "in miniature."],
-    intro: "A toy model of an EGFR-driven lung cancer cell. Add growth factor and follow the signal from the receptor to the nucleus, where genes switch on and new protein is made. Then add osimertinib: the signal drops, and if you wait, a few receptors mutate and escape the drug.",
-    note: "Illustrative simulation built on simple rules, not a trained model or real data."
+    intro: "This is the question behind my master's project, shrunk down to one cell you can play with. Add growth factor and follow the signal from the receptor to the nucleus, where genes switch on and new protein is made. Then add osimertinib: the signal drops, and if you wait, a few receptors mutate and escape the drug. The real model is meant to answer this kind of question from patient data.",
+    note: "The demo runs on simple hand-written rules, not on the trained model or real data.",
+    model: {
+      name: "A Spatially Informed Multimodal Virtual Cell for EGFR-mutant lung adenocarcinoma",
+      status: "Master's project, planned over 24 months. Current step: building the cell-state reference from single-cell and spatial data; the first embeddings of Xenium spatial data are running now.",
+      modules: [
+        { name: "RNA encoder", text: "Nicheformer, pretrained on single-cell and spatial data, turns each cell's gene expression into a cell-state embedding." },
+        { name: "Spatial niche head", text: "Learns how a cell's neighbours in the tissue shape its state, from Xenium and Visium sections." },
+        { name: "RNA → protein", text: "A module trained on CITE-seq, inspired by CMC-VAE, that predicts surface proteins from RNA." },
+        { name: "Perturbation model", text: "A CPA-style model that predicts how cell states shift under osimertinib." }
+      ],
+      questions: [
+        "Which tumour cell states survive osimertinib, and which neighbours protect them?",
+        "Do drug-tolerant cells share a niche before resistance appears?",
+        "Which combinations might push surviving cells back towards a treatable state?"
+      ]
+    }
   },
 
   // ---------- Kinh nghiệm (hiển thị kiểu LinkedIn) ----------

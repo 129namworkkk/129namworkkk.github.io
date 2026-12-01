@@ -67,6 +67,10 @@ const span = (a, b) => `${fmt(a)} – ${fmt(b)} · ${dur(a, b)}`;
 set('vcTitle', two((S.virtualCell || {}).title || ['Virtual', 'cell.']));
 set('vcIntro', (S.virtualCell || {}).intro || '');
 set('vcNoteSmall', (S.virtualCell || {}).note || '');
+const VM = (S.virtualCell || {}).model;
+if (VM) set('vcModel', `<div class="vm-head"><small>The model behind it</small><h3>${VM.name}</h3><p>${VM.status}</p></div>
+<ol class="vm-mods">${(VM.modules || []).map(m => `<li><b>${m.name}</b><span>${m.text}</span></li>`).join('')}</ol>
+<div class="vm-q"><small>Questions it is designed to answer</small><ul>${(VM.questions || []).map(q => `<li>${q}</li>`).join('')}</ul></div>`);
 set('experience', (S.experience || []).map(e => `<div class="li-entry"><div class="li-logo" aria-hidden="true">${logo(e.logo)}</div><div class="li-body">
 <p class="li-role">${e.role}</p><p class="li-org">${e.org}${e.type ? ` · ${e.type}` : ''}</p><p class="li-meta">${span(e.start, e.end)}</p>${e.location ? `<p class="li-meta">${e.location}</p>` : ''}
 ${(e.points || []).length ? `<ul class="li-points">${e.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${(e.skills || []).length ? `<p class="li-skills"><b>Skills:</b> ${e.skills.join(' · ')}</p>` : ''}</div></div>`).join(''));
