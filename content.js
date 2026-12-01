@@ -40,6 +40,7 @@ window.SITE = {
   about: {
     title: ["From biology", "to data."],
     paragraphs: [
+      "Bioinformatics and computer science have given me far more than technical skills. They opened doors to many new research directions, and the ones I care most about are genomics, drug discovery, personalised medicine and multi-omics.",
       "I started out in bacterial genomics. My undergraduate thesis at VNU-HCMUS looked at antibiotic resistance in <em>Aeromonas</em> isolated in the Mekong Delta, both in the lab and in genome data. Along the way I learned molecular dynamics and docking, and contributed to a few co-authored papers.",
       "At Pythia Biosciences I curated public scRNA-seq, spatial and CITE-seq datasets so other people could analyse them. Now I'm a master's student in Smart Medicine and Health Informatics at NTU, on an NVIDIA Scholarship.",
       "The question I keep coming back to: how do tumour cells move from treatment-naive to drug-tolerant to resistant, and what do their neighbours in the tissue have to do with it?"
@@ -105,12 +106,57 @@ window.SITE = {
     }
   ],
 
-  // ---------- Học vấn & kinh nghiệm ----------
-  timeline: [
-    { when: "2026 – now",  title: "MSc, Smart Medicine and Health Informatics", text: "International College, National Taiwan University · NVIDIA Scholarship" },
-    { when: "2025 – 2026", title: "Data curator, Pythia Biosciences", text: "San Diego, remote. Curated and harmonised public GEO scRNA-seq, spatial and CITE-seq datasets from 10x Genomics platforms, with metadata standardisation and QC." },
-    { when: "2024 – now",  title: "Independent research", text: "Molecular dynamics and docking studies with collaborators in Vietnam." },
-    { when: "2021 – 2025", title: "BSc, Biotechnology (Advanced Program)", text: "University of Science, VNU-HCM, Vietnam" }
+  // ---------- Kinh nghiệm (hiển thị kiểu LinkedIn) ----------
+  // start / end: "YYYY-MM" hoặc "YYYY". end: "" nghĩa là đang làm (Present). Thời lượng tự tính.
+  // logo: chữ viết tắt hiện trong ô vuông, hoặc đường dẫn ảnh logo, ví dụ "assets/img/ntu.png"
+  experience: [
+    {
+      role: "Data Curator",
+      org: "Pythia Biosciences",
+      type: "Contract · Remote",
+      logo: "PB",
+      start: "2025-10", end: "2026-08",
+      location: "San Diego, California, United States",
+      points: [
+        "Curated and harmonised public GEO scRNA-seq, spatial transcriptomic and CITE-seq datasets from 10x Genomics platforms.",
+        "Standardised metadata and ran QC preprocessing so the data could be reused reliably downstream."
+      ],
+      skills: ["scRNA-seq", "Spatial transcriptomics", "CITE-seq", "Data curation"]
+    },
+    {
+      role: "Independent Researcher",
+      org: "Molecular dynamics & docking",
+      type: "Self-directed",
+      logo: "MD",
+      start: "2024", end: "",
+      location: "",
+      points: [
+        "Built a Linux/Bash molecular dynamics pipeline to assess complex stability with MM/GBSA and trajectory metrics (RMSD, RMSF, SASA, radius of gyration, hydrogen bonds).",
+        "Predicted binding sites with ARCTIC-3D and docked protein–ligand, protein–protein, protein–DNA, protein–RNA and protein–peptide systems with CB-Dock2 and HADDOCK3; visualised results in PyMOL, UCSF Chimera and Discovery Studio."
+      ],
+      skills: ["GROMACS", "MM/GBSA", "HADDOCK3", "PyMOL"]
+    },
+    {
+      role: "Undergraduate Researcher",
+      org: "University of Science, VNU-HCM",
+      type: "Research",
+      logo: "US",
+      start: "2023", end: "2025",
+      location: "Ho Chi Minh City, Vietnam",
+      points: [
+        "Thesis on antibiotic resistance in <em>Aeromonas hydrophila</em> and <em>A. dhakensis</em> isolated in the Mekong Delta, in vitro and in silico, with MSc. Truong Ha Minh Nhat.",
+        "Predicted mobile genetic elements in <em>Aeromonas</em> from striped catfish and clinical samples.",
+        "With Assoc. Prof. Nguyen Duc Hoang: predicted antibiotic resistance determinants in <em>Bacillus subtilis</em>, built an <em>Aeromonas</em> genome database, and designed PCR/qPCR primers and probes to tell species apart."
+      ],
+      skills: ["Comparative genomics", "Pan/core genome", "Antimicrobial resistance", "qPCR design"]
+    }
+  ],
+  education: [
+    { school: "National Taiwan University", degree: "Master's degree, Smart Medicine and Health Informatics", logo: "NTU", start: "2026", end: "", note: "International College · NVIDIA Scholarship" },
+    { school: "University of Science, VNU-HCM", degree: "Bachelor's degree, Biotechnology (Advanced Program)", logo: "US", start: "2021", end: "2025", note: "Odon Vallet Scholarship" }
+  ],
+  volunteering: [
+    { role: "Executive Committee Member", org: "Biology–Biotechnology Student Union, University of Science, VNU-HCM", logo: "SU", start: "2022", end: "2024" }
   ],
   dataTypes: ["Bacterial genomes", "scRNA-seq", "snRNA-seq", "CITE-seq", "Visium", "Xenium", "CosMx", "scTCR / BCR", "Bulk RNA-seq"],
   tools: ["Linux / Bash", "R", "GROMACS", "MM/GBSA", "ARCTIC-3D", "CB-Dock2", "HADDOCK3", "PyMOL", "UCSF Chimera", "Discovery Studio", "NCHC Taiwania 3"],

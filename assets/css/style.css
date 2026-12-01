@@ -121,3 +121,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 @media(min-width:1800px){.wrap,.stage{max-width:1520px}.portrait{width:560px}.bigword{font-size:310px}.hero h1{font-size:128px}.htext p.lead{font-size:19px}}
 /* phones turned sideways */
 @media(max-height:500px) and (orientation:landscape){.stage{height:300px}.portrait{width:240px}.bigword{font-size:150px}}
+
+/* experience in the style of a LinkedIn profile */
+.li-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.li-grid{grid-template-columns:minmax(0,1fr)}}
+.li-main,.li-side{display:flex;flex-direction:column;gap:20px}
+.li-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.li-h{margin:0 0 6px;font-size:20px;font-weight:700}
+.li-entry{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.li-entry:first-child{border-top:0;padding-top:8px}
+.li-logo{flex:none;width:48px;height:48px;border-radius:6px;background:#E3ECF6;color:var(--blue);display:grid;place-items:center;font:600 13px 'IBM Plex Mono',monospace;overflow:hidden}
+.li-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.li-body{flex:1}
+.li-role{margin:0;font-size:16px;font-weight:700;line-height:1.35}
+.li-org{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.li-meta{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.li-points{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--soft)}
+.li-points li{margin-bottom:4px}
+.li-skills{margin:8px 0 0;font-size:13px;color:var(--soft)}.li-skills b{color:var(--ink)}
+.li-side .tools span{font-size:13px;padding:7px 11px}

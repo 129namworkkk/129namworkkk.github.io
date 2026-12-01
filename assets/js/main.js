@@ -56,7 +56,21 @@ set('worklist', work.map((w, i) => `<div class="item" data-i="${i}">
 <button aria-expanded="false" aria-controls="d${i}"><h3>${w.title}</h3><span style="display:flex;align-items:center;gap:18px"><span class="meta">${w.meta || ''}</span><span class="plus" aria-hidden="true">+</span></span></button>
 <div class="detail" id="d${i}"><div><div class="dgrid">${art(w.art || 'cells')}<div><p>${w.text || ''}</p><div class="tags">${(w.tags || []).map(x => `<span>${x}</span>`).join('')}</div>${w.link ? `<p style="margin-top:14px"><a href="${w.link}">Open project</a></p>` : ''}</div></div></div></div></div>`).join(''));
 
-set('timeline', (S.timeline || []).map(t => `<div><small>${t.when}</small><h3>${t.title}</h3><p>${t.text}</p></div>`).join(''));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = d => { if (!d) return 'Present'; const [y, m] = d.split('-'); return m ? `${MON[+m - 1]} ${y}` : y; };
+const months = d => { const [y, m] = d.split('-').map(Number); return y * 12 + (m ? m - 1 : 0); };
+const dur = (a, b) => { const now = new Date(); const end = b ? months(b) + (b.includes('-') ? 1 : 12) : now.getFullYear() * 12 + now.getMonth() + 1;
+  const n = Math.max(1, end - months(a)); const y = Math.floor(n / 12), m = n % 12;
+  return [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo${m > 1 ? 's' : ''}` : ''].filter(Boolean).join(' '); };
+const logo = l => l && /\.(png|jpe?g|svg|webp)$/i.test(l) ? `<img src="${l}" alt="">` : (l || '');
+const span = (a, b) => `${fmt(a)} – ${fmt(b)} · ${dur(a, b)}`;
+set('experience', (S.experience || []).map(e => `<div class="li-entry"><div class="li-logo" aria-hidden="true">${logo(e.logo)}</div><div class="li-body">
+<p class="li-role">${e.role}</p><p class="li-org">${e.org}${e.type ? ` · ${e.type}` : ''}</p><p class="li-meta">${span(e.start, e.end)}</p>${e.location ? `<p class="li-meta">${e.location}</p>` : ''}
+${(e.points || []).length ? `<ul class="li-points">${e.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${(e.skills || []).length ? `<p class="li-skills"><b>Skills:</b> ${e.skills.join(' · ')}</p>` : ''}</div></div>`).join(''));
+set('education', (S.education || []).map(e => `<div class="li-entry"><div class="li-logo" aria-hidden="true">${logo(e.logo)}</div><div class="li-body">
+<p class="li-role">${e.school}</p><p class="li-org">${e.degree}</p><p class="li-meta">${fmt(e.start)} – ${fmt(e.end)}</p>${e.note ? `<p class="li-meta">${e.note}</p>` : ''}</div></div>`).join(''));
+set('volunteering', (S.volunteering || []).map(e => `<div class="li-entry"><div class="li-logo" aria-hidden="true">${logo(e.logo)}</div><div class="li-body">
+<p class="li-role">${e.role}</p><p class="li-org">${e.org}</p><p class="li-meta">${fmt(e.start)} – ${fmt(e.end)}</p></div></div>`).join(''));
 set('dataTypes', (S.dataTypes || []).map(x => `<span>${x}</span>`).join(''));
 set('tools', (S.tools || []).map(x => `<span>${x}</span>`).join(''));
 
@@ -101,27 +115,54 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 const big = $('bigword');
 if (!reduce) addEventListener('scroll', () => { const y = scrollY; if (y < innerHeight * 1.2) big.style.transform = `translate(-50%,calc(-50% + ${y * .3}px))`; }, { passive: true });
 
-/* cell field: drifting particles that avoid the pointer and form a DNA helix in the contact band */
+/* cell field: drifting particles that avoid the pointer; in the contact band they act out the central dogma,
+   folding from a DNA double helix into a single RNA strand and then into a folded protein, on a loop */
 const cv=document.getElementById('field'),cx=cv.getContext('2d');
-let W=0,H=0,dpr=1,P=[],mx=-999,my=-999,helix=false,phase=0;
+let W=0,H=0,dpr=1,P=[],mx=-999,my=-999,helix=false,phase=0,t0=0;
 const cols=['#2A5C9A','#5B8FD6','#7FA9E0','#A9C9EE','#8DA4BF'];
+const STAGES=['DNA','RNA','Protein'],STAGE_MS=4200;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const n=W<700?44:84;while(P.length<n)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.2+Math.random()*2.2,c:cols[P.length%cols.length]});P.length=n}
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
-const hio=new IntersectionObserver(es=>es.forEach(e=>helix=e.isIntersecting&&innerWidth>860),{threshold:.35});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&innerWidth>860;if(on&&!helix)t0=performance.now();helix=on}),{threshold:.35});
 hio.observe(document.getElementById('contact'));
+function target(i,n,stage,g){
+  const t=i/(n-1);
+  if(stage===0){const m=Math.ceil(n/2),s=i%2,k=Math.floor(i/2),u=k/(m-1||1),a=u*Math.PI*4+phase+s*Math.PI;return [g.cx+g.R*Math.sin(a),g.top+u*g.span,Math.cos(a)]}
+  if(stage===1){const a=t*Math.PI*5+phase;return [g.cx+g.R*.75*Math.sin(a)+g.R*.25*Math.sin(t*Math.PI*13),g.top+t*g.span,Math.cos(a)]}
+  const [X,Y,Z]=proteinShape(n)[i],u=g.R*1.15,f=.55*Math.sin(phase*.5);
+  return [g.cx+(X*Math.cos(f)+Z*Math.sin(f))*u,g.top+g.span/2+Y*u,-X*Math.sin(f)+Z*Math.cos(f)];
+}
+/* a small three-helix bundle: coiled alpha helices joined by loops, like a ribbon diagram */
+let protCache=null;
+function proteinShape(n){
+  if(protCache&&protCache.length===n)return protCache;
+  const pts=[],h=Math.round(n*.26),l=Math.max(3,Math.round(n*.07));
+  const helix=(xc,y0,y1,c)=>{for(let k=0;k<c;k++){const a=k*1.9;pts.push([xc+.24*Math.sin(a),y0+(y1-y0)*k/(c-1),.24*Math.cos(a)])}};
+  const loop=(x0,y0,x1,y1,by,c)=>{for(let k=1;k<=c;k++){const t=k/(c+1),cx0=(x0+x1)/2,cy0=by;pts.push([(1-t)**2*x0+2*(1-t)*t*cx0+t*t*x1,(1-t)**2*y0+2*(1-t)*t*cy0+t*t*y1,0])}};
+  helix(-.8,-1.3,1,h);loop(-.8,1,0,1,1.7,l);helix(0,1,-1.3,h);loop(0,-1.3,.8,-1.3,-2,l);helix(.8,-1.3,1,h);
+  const rest=n-pts.length;for(let k=1;k<=rest;k++){const a=k/rest*Math.PI*1.2;pts.push([.8-.5*Math.sin(a),1+.55*(1-Math.cos(a)),0])}
+  protCache=pts.slice(0,n);return protCache;
+}
 function frame(){
   cx.clearRect(0,0,W,H);phase+=.012;
-  const n=P.length,m=Math.ceil(n/2),span=Math.min(H*.72,600),top=(H-span)/2,cxp=W>860?Math.min(W*.74,W/2+420):W*.86,R=W>860?80:34;
-  const pos=[];
+  const n=P.length,span=Math.min(H*.66,560),g={span,top:(H-span)/2-14,cx:W>860?Math.min(W*.74,W/2+420):W*.86,R:W>860?80:34};
+  const stage=helix?Math.floor((performance.now()-t0)/STAGE_MS)%3:-1;
   P.forEach((p,i)=>{
-    if(helix){const s=i%2,k=Math.floor(i/2),t=k/(m-1||1),a=t*Math.PI*4+phase+s*Math.PI;
-      p.tx=cxp+R*Math.sin(a);p.ty=top+t*span;p.z=Math.cos(a);p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06}
+    if(helix){const [tx,ty,z]=target(i,n,stage,g);p.z=z;p.x+=(tx-p.x)*.06;p.y+=(ty-p.y)*.06}
     else{p.z=0;p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;
-      const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130&&d>0){p.x+=dx/d*1.6;p.y+=dy/d*1.6}}
-    pos[i]=p});
-  if(helix){cx.lineWidth=1.2;for(let i=0;i+1<n;i+=2){const a=P[i],b=P[i+1];cx.strokeStyle=`rgba(91,143,214,${.12+.18*(1-Math.abs(a.z))})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+      const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130&&d>0){p.x+=dx/d*1.6;p.y+=dy/d*1.6}}});
+  if(helix){
+    cx.lineWidth=1.2;
+    if(stage===0){for(let i=0;i+1<n;i+=2){const a=P[i],b=P[i+1];cx.strokeStyle=`rgba(42,92,154,${.10+.18*(1-Math.abs(a.z))})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    else{cx.strokeStyle=stage===1?'rgba(42,92,154,.28)':'rgba(42,92,154,.34)';cx.lineWidth=stage===1?1.4:2;cx.beginPath();cx.moveTo(P[0].x,P[0].y);for(let i=1;i<n-1;i++){const mxp=(P[i].x+P[i+1].x)/2,myp=(P[i].y+P[i+1].y)/2;cx.quadraticCurveTo(P[i].x,P[i].y,mxp,myp)}cx.lineTo(P[n-1].x,P[n-1].y);cx.stroke()}
+    // stage label: DNA → RNA → Protein, current step highlighted
+    cx.font="500 13px 'IBM Plex Mono', monospace";cx.textBaseline='middle';
+    const parts=[];STAGES.forEach((w,k)=>{parts.push([w,k===stage]);if(k<2)parts.push(['→',false])});
+    const widths=parts.map(([w])=>cx.measureText(w).width+12),total=widths.reduce((a,b)=>a+b,0);let x=g.cx-total/2;const y=g.top+g.span+40;
+    parts.forEach(([w,on],k)=>{cx.fillStyle=on?'#2A5C9A':'#8DA4BF';cx.font=(on?"700":"500")+" 13px 'IBM Plex Mono', monospace";cx.fillText(w,x+6,y);x+=widths[k]});
+  }
   P.forEach(p=>{const s=helix?1+.6*(p.z+1)/2:1;cx.globalAlpha=helix?.45+.55*(p.z+1)/2:.75;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r*s,0,6.283);cx.fill()});
   cx.globalAlpha=1;
   if(!reduce&&!document.hidden)requestAnimationFrame(frame);else running=false;
