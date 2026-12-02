@@ -23,7 +23,7 @@ window.SITE = {
 
   // Ảnh chân dung đã tách nền (PNG). Tải ảnh vào thư mục assets/img rồi ghi tên file.
   // Để trống "" thì trang hiện hình bóng người tạm.
-  photo: "",                                  // ví dụ: "assets/img/portrait.png"
+  photo: "assets/img/portrait.webp",
 
   // File CV (PDF) trong thư mục assets/cv. Để trống "" thì nút Download CV bị ẩn.
   cv: "",                                     // ví dụ: "assets/cv/CV_PhanHoangNam.pdf"

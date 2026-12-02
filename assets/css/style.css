@@ -34,10 +34,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue2);outline-offs
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding:96px 0 56px}
 .stage{position:absolute;inset:0;max-width:1240px;margin:0 auto;pointer-events:none}
 .bigword{position:absolute;left:62%;top:40%;transform:translate(-50%,-50%);font-family:Anton,sans-serif;font-size:clamp(84px,15.5vw,250px);line-height:.82;color:var(--pastel);white-space:nowrap;text-align:center;user-select:none;will-change:transform}
-.portrait{position:absolute;left:60%;bottom:0;transform:translateX(-50%);width:min(36vw,440px);aspect-ratio:4/5}
+.portrait{position:absolute;left:63%;bottom:0;transform:translateX(-50%);width:min(36vw,440px);aspect-ratio:4/5}
 .portrait svg{width:100%;height:100%;display:block}
 .hero .wrap{position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.htext{max-width:min(600px,50%)}
+.htext{max-width:min(540px,44%)}
 .hello{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--blue);margin:0 0 6px;letter-spacing:.02em}
 .hero h1 .line{white-space:nowrap}
 .hero h1{font-size:clamp(52px,7vw,108px);margin:4px 0 14px;text-shadow:0 2px 0 rgba(243,248,253,.9),0 6px 30px rgba(243,248,253,.8)}
@@ -114,11 +114,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.track{animation:none}.line>span{animation:none;transform:none}html{scroll-behavior:auto}}
-.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 20px 40px rgba(27,42,65,.18))}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 20px 40px rgba(27,42,65,.18));-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
 .hidden{display:none!important}
 
 /* very large screens: let the hero grow with the screen */
-@media(min-width:1800px){.wrap,.stage{max-width:1520px}.portrait{width:560px}.bigword{font-size:310px}.hero h1{font-size:128px}.htext p.lead{font-size:19px}}
+@media(min-width:1800px){.wrap,.stage{max-width:1520px}.portrait{width:560px}.bigword{font-size:310px}.htext{max-width:min(720px,47%)}.hero h1{font-size:120px}.htext p.lead{font-size:19px}}
 /* phones turned sideways */
 @media(max-height:500px) and (orientation:landscape){.stage{height:300px}.portrait{width:240px}.bigword{font-size:150px}}
 
