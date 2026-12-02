@@ -96,7 +96,7 @@ const drawReading = () => {
   set('rfilter', topics.map(tp => `<button type="button" aria-pressed="${tp === topic}" data-t="${tp}">${tp}${tp === 'All' ? ` (${reading.length})` : ''}</button>`).join(''));
   set('rlist', reading.filter(r => topic === 'All' || (r.tags || []).includes(topic)).map(r => `<article class="rcard">
 <div class="rtags">${(r.tags || []).map(x => `<span>${x}</span>`).join('')}</div>
-<h3><a href="https://doi.org/${r.doi}">${r.title}</a></h3>
+<h3>${r.doi || r.url ? `<a href="${r.doi ? 'https://doi.org/' + r.doi : r.url}">${r.title}</a>` : r.title}</h3>
 <p class="rmeta">${r.authors} · <em>${r.venue}</em> ${r.year}</p>
 <p>${r.summary}</p>
 ${r.takeaway ? `<p class="rtake"><b>What I took from it:</b> ${r.takeaway}</p>` : ''}</article>`).join(''));

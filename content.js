@@ -221,6 +221,14 @@ window.SITE = {
   notesIntro: "Papers I've read closely, summarised the way I understand them. Most of them feed into my virtual cell work on single-cell and spatial data.",
   reading: [
     {
+      title: "CellGemma",
+      authors: "Wang E, Mahmoudieh P, … Baker DJ, Azizi S",
+      venue: "Google DeepMind technical report (not yet peer reviewed)", year: "2026", doi: "", url: "",
+      tags: ["Perturbation", "Foundation models"],
+      summary: "Turns a small language model (Gemma 4 E4B) into a perturbation predictor. A cell is written as its 1,000 most expressed genes in rank order, a drug as its SMILES string, and a gene as its closest partners in the STRING network. The model does not predict the whole response: it predicts only where a simple baseline (control cell plus the known average effect) is wrong, and a small network turns that ranked list back into numbers. Across ten datasets, including Tahoe-100M, Replogle and Norman screens and cytokine data, it beat the mean-shift baseline in all 32 settings.",
+      takeaway: "Hand the easy, repeated part to statistics and keep the model for the surprises. And 5% of the training data already reached most of the final score (0.453 vs 0.489)."
+    },
+    {
       title: "Nicheformer: a foundation model for single-cell and spatial omics",
       authors: "Tejada-Lapuerta A, Schaar AC, … Theis FJ",
       venue: "Nature Methods", year: "2025", doi: "10.1038/s41592-025-02814-z",
