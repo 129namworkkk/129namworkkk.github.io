@@ -172,3 +172,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .vm-mods li::before{content:counter(m);grid-row:span 2;width:24px;height:24px;border-radius:4px;background:#E3ECF6;color:var(--blue);display:grid;place-items:center;font:600 12px 'IBM Plex Mono',monospace}
 .vm-mods b{color:var(--ink)}
 .vm-q ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px;line-height:1.6}.vm-q li{margin-bottom:6px}
+
+/* paper notes */
+.rfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.rfilter button{font:500 13px 'IBM Plex Mono',monospace;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 12px;min-height:36px;cursor:pointer}
+.rfilter button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.rtags{display:flex;flex-wrap:wrap;gap:6px}.rtags span{font:12px 'IBM Plex Mono',monospace;color:var(--blue);background:#EAF0F7;border-radius:4px;padding:2px 8px}
+.rcard h3{margin:4px 0 0;font-size:17px;line-height:1.4}.rcard h3 a{color:var(--ink);text-decoration:none}.rcard h3 a:hover{color:var(--blue);text-decoration:underline}
+.rmeta{margin:0;font-size:13px;color:var(--muted)}
+.rcard p{margin:0;font-size:14.5px;line-height:1.65;color:var(--soft)}
+.rtake{margin-top:4px!important;padding:10px 12px;background:#F2F6FA;border-left:0;border-radius:6px}.rtake b{color:var(--ink)}

@@ -88,7 +88,21 @@ set('schList', (S.scholarships || []).map(s => `<div class="pub"><span class="yr
 set('outside', S.outside || '');
 
 set('notesIntro', S.notesIntro || '');
-set('cards', (S.notes || []).map(n => `<a class="card" href="${n.link || '#notes'}"><small>${n.topic}</small><h3>${n.title}</h3><p>${[n.meta, n.link ? 'Read' : 'Coming soon'].filter(Boolean).join(' · ')}</p></a>`).join(''));
+/* paper notes: summaries of papers read, with a topic filter */
+const reading = S.reading || [];
+const topics = ['All', ...new Set(reading.flatMap(r => r.tags || []))];
+let topic = 'All';
+const drawReading = () => {
+  set('rfilter', topics.map(tp => `<button type="button" aria-pressed="${tp === topic}" data-t="${tp}">${tp}${tp === 'All' ? ` (${reading.length})` : ''}</button>`).join(''));
+  set('rlist', reading.filter(r => topic === 'All' || (r.tags || []).includes(topic)).map(r => `<article class="rcard">
+<div class="rtags">${(r.tags || []).map(x => `<span>${x}</span>`).join('')}</div>
+<h3><a href="https://doi.org/${r.doi}">${r.title}</a></h3>
+<p class="rmeta">${r.authors} · <em>${r.venue}</em> ${r.year}</p>
+<p>${r.summary}</p>
+${r.takeaway ? `<p class="rtake"><b>What I took from it:</b> ${r.takeaway}</p>` : ''}</article>`).join(''));
+};
+drawReading();
+$('rfilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; drawReading(); });
 
 const C = S.contact || {};
 set('contactTitle', two(C.title || ['', '']));

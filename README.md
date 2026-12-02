@@ -24,7 +24,9 @@ No build step: open `index.html` in a browser to preview it on your computer.
 2. Sửa nội dung giữa các dấu nháy `"..."`. Mỗi mục trong danh sách cách nhau bằng dấu phẩy.
 3. Bấm **Commit changes**. Khoảng 1–2 phút sau, trang web tự cập nhật.
 
-**Thêm bài báo mới:** chép một khối `{ year: ..., title: ..., authors: ..., venue: ..., doi: ... }` trong `publications`, dán lên đầu danh sách rồi sửa. Tên bạn tự được in đậm.
+**Thêm tóm tắt bài đã đọc (Paper notes):** chép một khối trong `reading` của `content.js`, dán lên đầu danh sách rồi sửa tên bài, tác giả, tạp chí, năm, DOI, `tags` (dùng cho nút lọc chủ đề), `summary` và `takeaway`.
+
+**Thêm bài báo mới (bài bạn là tác giả):** chép một khối `{ year: ..., title: ..., authors: ..., venue: ..., doi: ... }` trong `publications`, dán lên đầu danh sách rồi sửa. Tên bạn tự được in đậm.
 
 **Đổi ảnh chân dung:** vào thư mục `assets/img`, chọn **Add file → Upload files**, tải ảnh PNG đã tách nền lên (ví dụ `portrait.png`). Sau đó trong `content.js` sửa thành `photo: "assets/img/portrait.png"`.
 

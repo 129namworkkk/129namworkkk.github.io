@@ -216,13 +216,74 @@ window.SITE = {
   ],
   outside: "I helped run activities for my faculty's student union (2022–2024), taught Scratch programming to primary and secondary school students in Ho Chi Minh City as a volunteer, and helped organise the Microbiology Nova Winter Contest 2025.",
 
-  // ---------- Paper notes (blog) ----------
-  // link: dán link bài viết khi đã đăng (LinkedIn, Medium...). Để "" thì thẻ hiện "Coming soon".
-  notesIntro: "Papers I've read closely, explained the way I understand them. I write from the biology side, so the AI parts come in plain language.",
-  notes: [
-    { topic: "AI in healthcare", title: "Reading Delphi-2M: can a transformer learn the natural history of disease?", meta: "Shmatko et al., Nature 2025", link: "" },
-    { topic: "Virtual cell", title: "What people mean by a \"virtual cell\", for biologists", meta: "", link: "" },
-    { topic: "Spatial", title: "Visium, Xenium or CosMx? Picking a platform for a tumour study", meta: "", link: "" }
+  // ---------- Paper notes: tóm tắt các bài báo đã đọc ----------
+  // Thêm bài mới: chép một khối { ... } và dán lên đầu danh sách. tags dùng để lọc theo chủ đề.
+  notesIntro: "Papers I've read closely, summarised the way I understand them. Most of them feed into my virtual cell work on single-cell and spatial data.",
+  reading: [
+    {
+      title: "Nicheformer: a foundation model for single-cell and spatial omics",
+      authors: "Tejada-Lapuerta A, Schaar AC, … Theis FJ",
+      venue: "Nature Methods", year: "2025", doi: "10.1038/s41592-025-02814-z",
+      tags: ["Foundation models", "Spatial"],
+      summary: "A transformer trained on about 110 million cells, half dissociated scRNA-seq and half image-based spatial data (MERFISH, Xenium, CosMx), so that each cell's embedding also carries information about its neighbourhood. It is judged on spatial tasks such as predicting a cell's niche, tissue region and neighbour composition, not only cell-type labels.",
+      takeaway: "Tissue context can be learned into the embedding itself. This is the encoder I'm starting with for spatial data in my own project."
+    },
+    {
+      title: "Multi-omics causal deep learning reveals regulatory structure while interventions refine perturbation predictions (CMC-VAE)",
+      authors: "Goudarzi S, Nandi V, Liu N, Goodarzi H",
+      venue: "bioRxiv (preprint)", year: "2026", doi: "10.64898/2026.11.22.768440",
+      tags: ["CITE-seq", "Perturbation"],
+      summary: "A variational autoencoder whose RNA and protein latent variables are joined by a learnable network (gene–gene, protein–protein, gene to protein, protein to gene). Trained on 809,130 observational CITE-seq blood cells, it recovers co-expression, regulons and RNA-to-protein links and ranks knockout-responsive genes better than correlation, but cannot tell the direction of gene–gene regulation. Fine-tuning on about 1,000 Perturb-seq perturbations recovers part of that.",
+      takeaway: "Observational data takes you surprisingly far; direction still needs interventions."
+    },
+    {
+      title: "highSpaClone enables copy number alteration inference and tumor subclone analysis for high-resolution spatial transcriptomics",
+      authors: "Zang C, … Wei P, Li Z",
+      venue: "Cell Reports Methods", year: "2026", doi: "10.1016/j.crmeth.2026.101600",
+      tags: ["Spatial", "Cancer"],
+      summary: "Infers DNA copy-number changes and tumour subclones from RNA alone on Xenium and Visium HD, by comparing tumour cells with non-malignant cells in the same section. A spatial Laplacian penalty pulls neighbouring cells towards the same profile, with a strength the user has to choose.",
+      takeaway: "Smoothing can make neighbours look clonal, and the border a pathologist draws need not match the genomic one."
+    },
+    {
+      title: "Normalizing and denoising protein expression data from droplet-based single cell profiling (dsb)",
+      authors: "Mulè MP, Martins AJ, Tsang JS",
+      venue: "Nature Communications", year: "2022", doi: "10.1038/s41467-022-29356-8",
+      tags: ["CITE-seq", "Statistics"],
+      summary: "Shows that most of the background in CITE-seq protein counts is free antibody captured in droplets, which can be measured from empty droplets, plus a per-cell technical part shared by isotype controls. Removing both gives protein values where zero means background, with one threshold that worked across eight datasets.",
+      takeaway: "A preprocessing step can change the biology you report: in the paper it corrected a mislabelled NK cluster and a MAIT cluster."
+    },
+    {
+      title: "scDRP: disentangled representation learning for predicting single-cell responses to perturbations and estimating individual treatment effects",
+      authors: "Sun J, Stojanov P, Zhang K",
+      venue: "Briefings in Bioinformatics", year: "2026", doi: "10.1093/bib/bbag482",
+      tags: ["Perturbation"],
+      summary: "Splits each cell's latent space into what the cell is and how it responds, then uses conditional optimal transport to pair every control cell with a treated counterpart. That gives a treatment effect per cell instead of an average, and it beat CINEMA-OT and scGEN where the true effect was known.",
+      takeaway: "Sequencing destroys the cell, so per-cell effects have to be inferred; this is a clean way to do it."
+    },
+    {
+      title: "Comprehensive benchmarking of RNA velocity methods across single-cell datasets",
+      authors: "Wu Y, Kong C, Liao X, Lin Z, Sun X, Liu J",
+      venue: "Genome Biology", year: "2026", doi: "10.1186/s13059-026-04182-z",
+      tags: ["Benchmarks", "Dynamics"],
+      summary: "Tests 30 RNA velocity methods from 19 tools on 34 datasets and eight tasks. No method wins everywhere, and the methods best at getting direction right tend to invent flow in fully differentiated cells used as negative controls.",
+      takeaway: "Pick a method for the question at hand, and always run a negative control."
+    },
+    {
+      title: "Multiomics and deep learning dissect regulatory syntax in human development (HDMA)",
+      authors: "Liu BB, Jessa S, Kim SH, Ng YT, et al.",
+      venue: "Nature", year: "2026", doi: "10.1038/s41586-026-10326-9",
+      tags: ["Gene regulation", "Multiome"],
+      summary: "Paired RNA and chromatin accessibility (SHARE-seq) from 817,740 fetal cells across 12 organs. Per-cell-type ChromBPNet models predict accessibility from DNA sequence, revealing 508 motifs, rigid and soft rules for how motifs combine, and a small group of motifs that close chromatin.",
+      takeaway: "A sequence model trained well can double as an in silico perturbation tool."
+    },
+    {
+      title: "Multiscale learning of gene network-driven phenotypic dynamics of single cells (GRNvelo)",
+      authors: "Zhang D, Li J, Nie Q, Sun X",
+      venue: "Molecular Systems Biology", year: "2026", doi: "10.1038/s44320-026-00220-x",
+      tags: ["Dynamics", "Cancer"],
+      summary: "Connects gene-network equations inside each cell to an equation for how the cell population moves through state space, solved with physics-informed neural networks from a few time-course snapshots. The real data include PC9 lung cancer cells treated with erlotinib.",
+      takeaway: "Close to my own question: how EGFR-mutant cells drift into drug tolerance over time."
+    }
   ],
 
   // ---------- Liên hệ ----------
