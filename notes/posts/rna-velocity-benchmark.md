@@ -1,3 +1,15 @@
+---
+title: Comprehensive benchmarking of RNA velocity methods across single-cell datasets
+authors: Wu Y, Kong C, Liao X, Lin Z, Sun X, Liu J
+journal: Genome Biology
+year: 2026
+date: 2026-11-29
+doi: 10.1186/s13059-026-04182-z
+link: 
+tags: Benchmarks, Dynamics
+summary: Tests 30 RNA velocity methods from 19 tools on 34 datasets and eight tasks. No method wins everywhere, and methods best at getting direction right tend to invent flow in negative controls.
+---
+
 ## The question
 RNA velocity uses the ratio of unspliced to spliced mRNA to guess where a cell is heading, and between 2018 and 2025 dozens of tools appeared. Earlier comparisons covered a few methods on a few datasets, or merged variants of the same tool. Which method should you actually use?
 

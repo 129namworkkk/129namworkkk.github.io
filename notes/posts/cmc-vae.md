@@ -1,3 +1,15 @@
+---
+title: Multi-omics causal deep learning reveals regulatory structure while interventions refine perturbation predictions (CMC-VAE)
+authors: Goudarzi S, Nandi V, Liu N, Goodarzi H
+journal: bioRxiv (preprint)
+year: 2026
+date: 2026-11-29
+doi: 10.64898/2026.11.22.768440
+link: 
+tags: CITE-seq, Perturbation
+summary: A variational autoencoder that links RNA and protein through a learnable network. Trained on 809,130 observational CITE-seq cells, it recovers co-expression and RNA-to-protein links but not the direction of gene regulation; a small amount of Perturb-seq data recovers part of that.
+---
+
 ## The question
 Observational single-cell data shows which genes change together, not which gene drives which. Perturbation data answers that, but it is rare, especially with more than one modality. How far does observational multi-omic data get you, and how much intervention data do you need on top?
 

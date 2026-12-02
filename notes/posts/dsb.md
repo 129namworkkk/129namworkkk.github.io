@@ -1,3 +1,15 @@
+---
+title: Normalizing and denoising protein expression data from droplet-based single cell profiling (dsb)
+authors: Mulè MP, Martins AJ, Tsang JS
+journal: Nature Communications
+year: 2022
+date: 2026-12-01
+doi: 10.1038/s41467-022-29356-8
+link: 
+tags: CITE-seq, Statistics
+summary: Shows that most background in CITE-seq protein counts is free antibody captured in droplets, plus a per-cell technical component. Removing both gives protein values where zero means background.
+---
+
 ## The question
 In CITE-seq, each surface protein becomes an antibody-derived count per cell, but the counts are noisy enough that proteins which should be absent still look positive. The authors look for the source of the noise before choosing a formula.
 

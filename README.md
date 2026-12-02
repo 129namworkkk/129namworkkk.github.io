@@ -24,9 +24,10 @@ No build step: open `index.html` in a browser to preview it on your computer.
 2. Sửa nội dung giữa các dấu nháy `"..."`. Mỗi mục trong danh sách cách nhau bằng dấu phẩy.
 3. Bấm **Commit changes**. Khoảng 1–2 phút sau, trang web tự cập nhật.
 
-**Paper notes (blog):** mỗi bài là một Google Doc trong thư mục "Portfolio – Paper notes" trên Drive. Sửa doc là xong: GitHub tự lấy bản mới khoảng mỗi 15 phút (muốn cập nhật ngay: tab **Actions** → *Sync paper notes from Google Docs* → **Run workflow**). Phần trên dấu `---` là thẻ ngoài trang chủ (Title, Authors, Journal, Year, DOI, Link, Tags, Summary), phần dưới là bài viết. Thư mục phải để chế độ "Bất kỳ ai có đường liên kết đều xem được".
-
-**Thêm bài mới:** tạo doc mới trong thư mục đó theo đúng mẫu, rồi thêm một dòng `{"slug": "ten-bai", "doc": "ID-của-doc"}` vào `notes/sources.json` (ID là đoạn giữa `/d/` và `/edit` trong link doc). Hoặc nhắn Claude.
+**Paper notes (blog):** mỗi bài là một file Markdown trong `notes/posts/`. Đầu file có khối giữa hai dòng `---` (title, authors, journal, year, date, doi, link, tags, summary): đó là thẻ ngoài trang chủ. Phần bên dưới là bài viết (dùng `## ` cho tiêu đề mục).
+- Sửa bài: mở file trên GitHub, bấm bút chì, sửa, **Commit changes**.
+- Thêm bài: vào `notes/posts`, **Add file → Create new file**, đặt tên kiểu `ten-bai.md`, chép khối đầu của một bài có sẵn rồi viết. Bài có `date` mới nhất hiện đầu tiên.
+- Sau khi commit, GitHub tự dựng lại danh sách (`notes/index.json`) trong khoảng một phút; trang cập nhật thêm 1–2 phút nữa.
 
 **Thêm bài báo mới (bài bạn là tác giả):** chép một khối `{ year: ..., title: ..., authors: ..., venue: ..., doi: ... }` trong `publications`, dán lên đầu danh sách rồi sửa. Tên bạn tự được in đậm.
 

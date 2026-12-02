@@ -1,3 +1,15 @@
+---
+title: highSpaClone enables copy number alteration inference and tumor subclone analysis for high-resolution spatial transcriptomics
+authors: Zang C, … Wei P, Li Z
+journal: Cell Reports Methods
+year: 2026
+date: 2026-12-02
+doi: 10.1016/j.crmeth.2026.101600
+link: 
+tags: Spatial, Cancer
+summary: Infers DNA copy-number changes and tumour subclones from RNA alone on Xenium and Visium HD, with a spatial penalty that pulls neighbouring cells towards the same profile.
+---
+
 ## The question
 The paper separates three questions that are often blurred. Does this cell carry copy-number changes, when all you measured is RNA? Are two neighbouring cells alike because they share a lineage, or because the method smoothed them together? And does the border a pathologist draws match the border the genome draws?
 

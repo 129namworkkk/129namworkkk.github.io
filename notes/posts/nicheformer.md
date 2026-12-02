@@ -1,3 +1,15 @@
+---
+title: Nicheformer: a foundation model for single-cell and spatial omics
+authors: Tejada-Lapuerta A, Schaar AC, … Theis FJ
+journal: Nature Methods
+year: 2025
+date: 2026-11-26
+doi: 10.1038/s41592-025-02814-z
+link: 
+tags: Foundation models, Spatial
+summary: A transformer trained on about 110 million cells, half dissociated scRNA-seq and half image-based spatial data, so that each cell's embedding also carries information about its neighbourhood.
+---
+
 ## The question
 Most single-cell foundation models learn only from dissociated cells, so they never see where a cell sat in the tissue. Can one model learn from dissociated and spatial data together, so that a cell's embedding also encodes its neighbourhood?
 

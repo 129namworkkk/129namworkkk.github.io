@@ -1,3 +1,15 @@
+---
+title: Multiscale learning of gene network-driven phenotypic dynamics of single cells (GRNvelo)
+authors: Zhang D, Li J, Nie Q, Sun X
+journal: Molecular Systems Biology
+year: 2026
+date: 2026-11-27
+doi: 10.1038/s44320-026-00220-x
+link: 
+tags: Dynamics, Cancer
+summary: Connects gene-network equations inside each cell to an equation for how a cell population moves through state space, solved with physics-informed neural networks from a few time points.
+---
+
 ## The question
 With only a few scRNA-seq snapshots over time, can you go from gene regulation inside individual cells to the behaviour of the whole population?
 

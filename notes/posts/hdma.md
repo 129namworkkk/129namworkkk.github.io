@@ -1,3 +1,15 @@
+---
+title: Multiomics and deep learning dissect regulatory syntax in human development (HDMA)
+authors: Liu BB, Jessa S, Kim SH, Ng YT, et al.
+journal: Nature
+year: 2026
+date: 2026-11-28
+doi: 10.1038/s41586-026-10326-9
+link: 
+tags: Gene regulation, Multiome
+summary: Paired RNA and chromatin accessibility from 817,740 fetal cells across 12 organs. Sequence models reveal 508 motifs, rigid and soft rules for how motifs combine, and motifs that close chromatin.
+---
+
 ## The question
 During human development, how does DNA sequence decide where chromatin opens, and what are the rules for how transcription factor binding sites are arranged? Earlier fetal chromatin maps were bulk, single-organ or single-modality, so cell-type-specific regulation could not be seen directly.
 

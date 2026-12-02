@@ -1,3 +1,15 @@
+---
+title: scDRP: disentangled representation learning for predicting single-cell responses to perturbations and estimating individual treatment effects
+authors: Sun J, Stojanov P, Zhang K
+journal: Briefings in Bioinformatics
+year: 2026
+date: 2026-11-30
+doi: 10.1093/bib/bbag482
+link: 
+tags: Perturbation
+summary: Splits each cell's latent space into what the cell is and how it responds, then uses conditional optimal transport to pair control and treated cells and estimate a treatment effect for every cell.
+---
+
 ## The question
 Sequencing destroys the cell, so no one can measure the same cell before and after a perturbation. The effect on an individual cell, the individual treatment effect, is therefore never observed, and most perturbation models only predict the average response of a population.
 

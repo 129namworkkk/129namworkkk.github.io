@@ -1,3 +1,15 @@
+---
+title: CellGemma
+authors: Wang E, Mahmoudieh P, … Baker DJ, Azizi S
+journal: Google DeepMind technical report (not yet peer reviewed)
+year: 2026
+date: 2026-12-02
+doi: 
+link: 
+tags: Perturbation, Foundation models
+summary: Turns a small language model (Gemma 4 E4B) into a perturbation predictor. Cells, drugs and genes are all written as text, and the model only predicts where a simple baseline goes wrong. It beat the mean-shift baseline in all 32 settings across ten datasets.
+---
+
 ## The question
 Given a cell in its control state and an intervention (a drug, a gene knockdown or knockout, a cytokine), what will the cell's expression look like afterwards? The problem is hard for three reasons: there are far more interventions than anyone can test, every lab works in a different cell line, and most of the signal sits in a few dozen genes out of twenty thousand.
 

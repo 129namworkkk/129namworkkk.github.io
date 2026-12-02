@@ -80,11 +80,11 @@
     $('plinks').innerHTML = links.join('');
     $('ptags').innerHTML = (n.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
     if (n.summary) { $('plede').textContent = n.summary; $('plede').hidden = false; }
-    if (n.updated) $('pupdated').textContent = `Last edited ${n.updated}`;
+    if (n.date) $('pupdated').textContent = `Written ${n.date}`;
     const prev = list[i - 1], next = list[i + 1];
     $('pnav').innerHTML = `<span>${prev ? `<a href="note.html?p=${encodeURIComponent(prev.slug)}">← ${esc(prev.title.split(':')[0])}</a>` : ''}</span><span>${next ? `<a href="note.html?p=${encodeURIComponent(next.slug)}">${esc(next.title.split(':')[0])} →</a>` : ''}</span>`;
     return fetch(`notes/posts/${encodeURIComponent(n.slug)}.md`, { cache: 'no-cache' }).then(r => r.text()).then(md => {
-      $('pbody').innerHTML = DOMPurify.sanitize(marked.parse(md));
+      $('pbody').innerHTML = DOMPurify.sanitize(marked.parse(md.replace(/^\uFEFF?---[\s\S]*?\n---[ \t]*\n/, '')));
     });
   }).catch(() => fail('The note could not be loaded.'));
 }
