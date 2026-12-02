@@ -24,7 +24,9 @@ No build step: open `index.html` in a browser to preview it on your computer.
 2. Sửa nội dung giữa các dấu nháy `"..."`. Mỗi mục trong danh sách cách nhau bằng dấu phẩy.
 3. Bấm **Commit changes**. Khoảng 1–2 phút sau, trang web tự cập nhật.
 
-**Thêm tóm tắt bài đã đọc (Paper notes):** chép một khối trong `reading` của `content.js`, dán lên đầu danh sách rồi sửa tên bài, tác giả, tạp chí, năm, DOI, `tags` (dùng cho nút lọc chủ đề), `summary` và `takeaway`.
+**Paper notes (blog):** mỗi bài là một Google Doc trong thư mục "Portfolio – Paper notes" trên Drive. Sửa doc là xong: GitHub tự lấy bản mới khoảng mỗi 15 phút (muốn cập nhật ngay: tab **Actions** → *Sync paper notes from Google Docs* → **Run workflow**). Phần trên dấu `---` là thẻ ngoài trang chủ (Title, Authors, Journal, Year, DOI, Link, Tags, Summary), phần dưới là bài viết. Thư mục phải để chế độ "Bất kỳ ai có đường liên kết đều xem được".
+
+**Thêm bài mới:** tạo doc mới trong thư mục đó theo đúng mẫu, rồi thêm một dòng `{"slug": "ten-bai", "doc": "ID-của-doc"}` vào `notes/sources.json` (ID là đoạn giữa `/d/` và `/edit` trong link doc). Hoặc nhắn Claude.
 
 **Thêm bài báo mới (bài bạn là tác giả):** chép một khối `{ year: ..., title: ..., authors: ..., venue: ..., doi: ... }` trong `publications`, dán lên đầu danh sách rồi sửa. Tên bạn tự được in đậm.
 

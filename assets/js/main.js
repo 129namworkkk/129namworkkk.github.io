@@ -50,11 +50,12 @@ set('aboutTitle', two(A.title || ['', '']));
 set('aboutText', (A.paragraphs || []).map(p => `<p>${p}</p>`).join(''));
 set('steps', (A.steps || []).map(x => `<div><h3>${x.title}</h3><p>${x.text}</p></div>`).join(''));
 
+const fig = w => w.image ? `<img class="pfig" src="${w.image}" alt="${w.imageAlt || ''}" loading="lazy">` : art(w.art || 'cells');
 const work = S.projects || [];
 set('counter', String(work.length).padStart(2, '0'));
 set('worklist', work.map((w, i) => `<div class="item" data-i="${i}">
 <button aria-expanded="false" aria-controls="d${i}"><h3>${w.title}</h3><span style="display:flex;align-items:center;gap:18px"><span class="meta">${w.meta || ''}</span><span class="plus" aria-hidden="true">+</span></span></button>
-<div class="detail" id="d${i}"><div><div class="dgrid">${art(w.art || 'cells')}<div><p>${w.text || ''}</p><div class="tags">${(w.tags || []).map(x => `<span>${x}</span>`).join('')}</div>${w.link ? `<p style="margin-top:14px"><a href="${w.link}">Open project</a></p>` : ''}</div></div></div></div></div>`).join(''));
+<div class="detail" id="d${i}"><div><div class="dgrid">${fig(w)}<div><p>${w.text || ''}</p><div class="tags">${(w.tags || []).map(x => `<span>${x}</span>`).join('')}</div>${w.link ? `<p style="margin-top:14px"><a href="${w.link}">Open project</a></p>` : ''}</div></div></div></div></div>`).join(''));
 
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt = d => { if (!d) return 'Present'; const [y, m] = d.split('-'); return m ? `${MON[+m - 1]} ${y}` : y; };
@@ -87,21 +88,22 @@ set('confList', (S.conference || []).map(pubRow).join(''));
 set('schList', (S.scholarships || []).map(s => `<div class="pub"><span class="yr">${s.year}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join(''));
 set('outside', S.outside || '');
 
-set('notesIntro', S.notesIntro || '');
-/* paper notes: summaries of papers read, with a topic filter */
-const reading = S.reading || [];
-const topics = ['All', ...new Set(reading.flatMap(r => r.tags || []))];
-let topic = 'All';
+const intro = $('notesIntro'); if (S.notesIntro) intro.innerHTML = S.notesIntro; else intro.classList.add('hidden');
+/* paper notes: posts live in Google Docs and are synced into notes/index.json */
+let reading = [], topic = 'All';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const drawReading = () => {
-  set('rfilter', topics.map(tp => `<button type="button" aria-pressed="${tp === topic}" data-t="${tp}">${tp}${tp === 'All' ? ` (${reading.length})` : ''}</button>`).join(''));
+  const topics = ['All', ...new Set(reading.flatMap(r => r.tags || []))];
+  set('rfilter', topics.map(tp => `<button type="button" aria-pressed="${tp === topic}" data-t="${esc(tp)}">${esc(tp)}${tp === 'All' ? ` (${reading.length})` : ''}</button>`).join(''));
   set('rlist', reading.filter(r => topic === 'All' || (r.tags || []).includes(topic)).map(r => `<article class="rcard">
-<div class="rtags">${(r.tags || []).map(x => `<span>${x}</span>`).join('')}</div>
-<h3>${r.doi || r.url ? `<a href="${r.doi ? 'https://doi.org/' + r.doi : r.url}">${r.title}</a>` : r.title}</h3>
-<p class="rmeta">${r.authors} · <em>${r.venue}</em> ${r.year}</p>
-<p>${r.summary}</p>
-${r.takeaway ? `<p class="rtake"><b>What I took from it:</b> ${r.takeaway}</p>` : ''}</article>`).join(''));
+<div class="rtags">${(r.tags || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+<h3><a href="note.html?p=${encodeURIComponent(r.slug)}">${esc(r.title)}</a></h3>
+<p class="rmeta">${esc(r.authors)} · <em>${esc(r.journal)}</em> ${esc(r.year)}</p>
+<p>${esc(r.summary)}</p>
+<p class="rmore"><a href="note.html?p=${encodeURIComponent(r.slug)}">Read the note</a></p></article>`).join(''));
 };
-drawReading();
+fetch('notes/index.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { reading = d; drawReading(); })
+  .catch(() => set('rlist', '<p class="note">Notes could not be loaded here. Open the site from its web address to see them.</p>'));
 $('rfilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; drawReading(); });
 
 const C = S.contact || {};
@@ -118,7 +120,7 @@ list.addEventListener('click', e => { const b = e.target.closest('button'); if (
 const pv = $('preview');
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   list.addEventListener('pointermove', e => { const it = e.target.closest('.item'); if (!it || it.classList.contains('open')) { pv.classList.remove('on'); return; }
-    const i = +it.dataset.i; if (pv.dataset.i != i) { pv.innerHTML = art(work[i].art || 'cells'); pv.dataset.i = i; }
+    const i = +it.dataset.i; if (pv.dataset.i != i) { pv.innerHTML = fig(work[i]); pv.dataset.i = i; }
     pv.style.left = e.clientX + 150 + 'px'; pv.style.top = e.clientY + 'px'; pv.classList.add('on'); });
   list.addEventListener('pointerleave', () => pv.classList.remove('on'));
 }

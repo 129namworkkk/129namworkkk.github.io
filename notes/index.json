@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "cellgemma",
+  "doc": "1n9GE-IfxaefajgppTsO8CErLF57M05qmE7NdwKS2oD8",
+  "title": "CellGemma",
+  "authors": "Wang E, Mahmoudieh P, … Baker DJ, Azizi S",
+  "journal": "Google DeepMind technical report (not yet peer reviewed)",
+  "year": "2026",
+  "doi": "",
+  "link": "",
+  "tags": [
+   "Perturbation",
+   "Foundation models"
+  ],
+  "summary": "Turns a small language model (Gemma 4 E4B) into a perturbation predictor. Cells, drugs and genes are all written as text, and the model only predicts where a simple baseline goes wrong. It beat the mean-shift baseline in all 32 settings across ten datasets.",
+  "hash": "f9fdbc2688249309",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "nicheformer",
+  "doc": "1wwHId9mGwLanGkRfkz6QvZeQFstoLHEfUjPJuJfdU1k",
+  "title": "Nicheformer: a foundation model for single-cell and spatial omics",
+  "authors": "Tejada-Lapuerta A, Schaar AC, … Theis FJ",
+  "journal": "Nature Methods",
+  "year": "2025",
+  "doi": "10.1038/s41592-025-02814-z",
+  "link": "",
+  "tags": [
+   "Foundation models",
+   "Spatial"
+  ],
+  "summary": "A transformer trained on about 110 million cells, half dissociated scRNA-seq and half image-based spatial data, so that each cell's embedding also carries information about its neighbourhood.",
+  "hash": "f78ab96f8d02a2be",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "cmc-vae",
+  "doc": "1Low1yVqHEaqeZ3zBkw8kZmRWfZDXHs83SkAD_scrTN0",
+  "title": "Multi-omics causal deep learning reveals regulatory structure while interventions refine perturbation predictions (CMC-VAE)",
+  "authors": "Goudarzi S, Nandi V, Liu N, Goodarzi H",
+  "journal": "bioRxiv (preprint)",
+  "year": "2026",
+  "doi": "10.64898/2026.11.22.768440",
+  "link": "",
+  "tags": [
+   "CITE-seq",
+   "Perturbation"
+  ],
+  "summary": "A variational autoencoder that links RNA and protein through a learnable network. Trained on 809,130 observational CITE-seq cells, it recovers co-expression and RNA-to-protein links but not the direction of gene regulation; a small amount of Perturb-seq data recovers part of that.",
+  "hash": "c9cd084d7c76b602",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "highspaclone",
+  "doc": "1GkmUgE2RXVL2TCld_ptR9xrgvKMpN9YcHt06WwEoV6Q",
+  "title": "highSpaClone enables copy number alteration inference and tumor subclone analysis for high-resolution spatial transcriptomics",
+  "authors": "Zang C, … Wei P, Li Z",
+  "journal": "Cell Reports Methods",
+  "year": "2026",
+  "doi": "10.1016/j.crmeth.2026.101600",
+  "link": "",
+  "tags": [
+   "Spatial",
+   "Cancer"
+  ],
+  "summary": "Infers DNA copy-number changes and tumour subclones from RNA alone on Xenium and Visium HD, with a spatial penalty that pulls neighbouring cells towards the same profile.",
+  "hash": "046c50727a1a7b3f",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "dsb",
+  "doc": "1QPlZS3IaBRRF50vmrrY84ZYnwfwsKYM2DcpMNwzuQPI",
+  "title": "Normalizing and denoising protein expression data from droplet-based single cell profiling (dsb)",
+  "authors": "Mulè MP, Martins AJ, Tsang JS",
+  "journal": "Nature Communications",
+  "year": "2022",
+  "doi": "10.1038/s41467-022-29356-8",
+  "link": "",
+  "tags": [
+   "CITE-seq",
+   "Statistics"
+  ],
+  "summary": "Shows that most background in CITE-seq protein counts is free antibody captured in droplets, plus a per-cell technical component. Removing both gives protein values where zero means background.",
+  "hash": "bab4a57f7ac7c53e",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "scdrp",
+  "doc": "1E2BaYK5cWWNsoApQKvgdRsFIZVkjYyQukHFenui4bw8",
+  "title": "scDRP: disentangled representation learning for predicting single-cell responses to perturbations and estimating individual treatment effects",
+  "authors": "Sun J, Stojanov P, Zhang K",
+  "journal": "Briefings in Bioinformatics",
+  "year": "2026",
+  "doi": "10.1093/bib/bbag482",
+  "link": "",
+  "tags": [
+   "Perturbation"
+  ],
+  "summary": "Splits each cell's latent space into what the cell is and how it responds, then uses conditional optimal transport to pair control and treated cells and estimate a treatment effect for every cell.",
+  "hash": "71610dce30e15888",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "rna-velocity-benchmark",
+  "doc": "1cJAV32Z8HRxt1Ah9YD1JEVBa8ogc5YuqTp5tT3c-RNc",
+  "title": "Comprehensive benchmarking of RNA velocity methods across single-cell datasets",
+  "authors": "Wu Y, Kong C, Liao X, Lin Z, Sun X, Liu J",
+  "journal": "Genome Biology",
+  "year": "2026",
+  "doi": "10.1186/s13059-026-04182-z",
+  "link": "",
+  "tags": [
+   "Benchmarks",
+   "Dynamics"
+  ],
+  "summary": "Tests 30 RNA velocity methods from 19 tools on 34 datasets and eight tasks. No method wins everywhere, and methods best at getting direction right tend to invent flow in negative controls.",
+  "hash": "edd8ec68fd76e048",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "hdma",
+  "doc": "1Gj3gSYL6HleakFh35-BJ5i1k5G8vqnXSSUYXX9QOE24",
+  "title": "Multiomics and deep learning dissect regulatory syntax in human development (HDMA)",
+  "authors": "Liu BB, Jessa S, Kim SH, Ng YT, et al.",
+  "journal": "Nature",
+  "year": "2026",
+  "doi": "10.1038/s41586-026-10326-9",
+  "link": "",
+  "tags": [
+   "Gene regulation",
+   "Multiome"
+  ],
+  "summary": "Paired RNA and chromatin accessibility from 817,740 fetal cells across 12 organs. Sequence models reveal 508 motifs, rigid and soft rules for how motifs combine, and motifs that close chromatin.",
+  "hash": "431a4f454a8b0838",
+  "updated": "2026-12-03"
+ },
+ {
+  "slug": "grnvelo",
+  "doc": "1lkGTEmYW-2O5Z6onKjaIkkaGdt68Gj3A5MyjD_zOA80",
+  "title": "Multiscale learning of gene network-driven phenotypic dynamics of single cells (GRNvelo)",
+  "authors": "Zhang D, Li J, Nie Q, Sun X",
+  "journal": "Molecular Systems Biology",
+  "year": "2026",
+  "doi": "10.1038/s44320-026-00220-x",
+  "link": "",
+  "tags": [
+   "Dynamics",
+   "Cancer"
+  ],
+  "summary": "Connects gene-network equations inside each cell to an equation for how a cell population moves through state space, solved with physics-informed neural networks from a few time points.",
+  "hash": "1f1a6ca3d1c85fdb",
+  "updated": "2026-12-03"
+ }
+]

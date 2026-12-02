@@ -184,3 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .rmeta{margin:0;font-size:13px;color:var(--muted)}
 .rcard p{margin:0;font-size:14.5px;line-height:1.65;color:var(--soft)}
 .rtake{margin-top:4px!important;padding:10px 12px;background:#F2F6FA;border-left:0;border-radius:6px}.rtake b{color:var(--ink)}
+
+.pfig{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;display:block}
+.preview .pfig{border:0;border-radius:0}
+.rmore{margin-top:auto!important;padding-top:6px}.rmore a{font-weight:600;font-size:14px}
