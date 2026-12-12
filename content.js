@@ -220,10 +220,11 @@ window.SITE = {
       rank: "1st",
       title: "First Place, Proposal Competition",
       org: "Master's Program in Smart Medicine and Health Informatics · International College, NTU",
-      when: "2026",
+      when: "Nov 2026",
       text: "Research proposal competition for first-year students of the Smart MHI master's programme.",
       image: "assets/img/award-proposal.webp",
-      alt: "Certificate of Achievement, First Place, 2026 Proposal Competition for first-year students, Smart MHI, International College, National Taiwan University"
+      alt: "Certificate of Achievement, First Place, 2026 Proposal Competition for first-year students, Smart MHI, International College, National Taiwan University",
+      link: { text: "Results announcement", url: "https://smartmhi.ntu.edu.tw/news/News/detail/news-results-of-the-2026-proposal-competition" }
     },
     {
       rank: "3rd",
