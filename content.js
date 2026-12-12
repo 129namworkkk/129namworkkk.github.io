@@ -100,9 +100,9 @@ window.SITE = {
     },
     {
       title: "Charlie – Surgical Video Intelligence",
-      meta: "Vinmec MedTech track · 2026",
+      meta: "Third prize · Vinmec Innovation Challenge 2026",
       art: "video",
-      text: "With Nguyen Huynh Thien Kim. Charlie turns robotic surgery video into instrument–verb–target text for training review, designed to sit alongside FHIR records (TW Core IG). Entered in the Vinmec MedTech track and presented at DevFest Cloud Hanoi.",
+      text: "With Nguyen Huynh Thien Kim. Charlie turns robotic surgery video into instrument–verb–target text for training review, designed to sit alongside FHIR records (TW Core IG). Third prize in the MedTech Innovation track of the Vinmec Innovation Challenge 2026; also presented at DevFest Cloud Hanoi.",
       tags: ["Computer vision", "FHIR", "Surgical training"],
       link: ""
     }
@@ -212,6 +212,31 @@ window.SITE = {
       doi: ""
     }
   ],
+  // ---------- Giải thưởng ----------
+  // Thêm giải mới lên đầu danh sách. rank: chữ hiện trên huy hiệu ("1st", "3rd"...).
+  // image: ảnh trong assets/img (để "" nếu không có ảnh). link: neo tới dự án liên quan (tuỳ chọn).
+  awards: [
+    {
+      rank: "1st",
+      title: "First Place, Proposal Competition",
+      org: "Master's Program in Smart Medicine and Health Informatics · International College, NTU",
+      when: "2026",
+      text: "Research proposal competition for first-year students of the Smart MHI master's programme.",
+      image: "assets/img/award-proposal.webp",
+      alt: "Certificate of Achievement, First Place, 2026 Proposal Competition for first-year students, Smart MHI, International College, National Taiwan University"
+    },
+    {
+      rank: "3rd",
+      title: "Third Prize, MedTech Innovation",
+      org: "Vinmec Innovation Challenge 2026 · Hanoi",
+      when: "28–29 Nov 2026",
+      text: "For Charlie – Surgical Video Intelligence, built with Nguyen Huynh Thien Kim. Held at the Vinmec Annual Conference on Medical Innovation and Healthcare Models.",
+      image: "assets/img/award-vinmec.webp",
+      alt: "Third Prize certificate and trophy, MedTech Innovation, Vinmec Innovation Challenge 2026",
+      link: { text: "See the project", url: "#work" }
+    }
+  ],
+
   scholarships: [
     { year: "2026", title: "INTENSE Scholarship", text: "International College, National Taiwan University, in collaboration with NVIDIA" },
     { year: "2025", title: "Odon Vallet Scholarship", text: "Awarded during my BSc in biotechnology" }

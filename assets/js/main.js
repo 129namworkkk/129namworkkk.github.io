@@ -85,6 +85,10 @@ set('tools', (S.tools || []).map(x => `<span>${x}</span>`).join(''));
 const pubRow = p => `<div class="pub"><span class="yr">${p.year}</span><div><h3>${p.title}</h3><p>${bold(p.authors || '')} · ${p.venue || ''}${p.doi ? ` · <a href="https://doi.org/${p.doi}">DOI</a>` : ''}</p></div></div>`;
 set('pubList', (S.publications || []).map(pubRow).join(''));
 set('confList', (S.conference || []).map(pubRow).join(''));
+set('awardList', (S.awards || []).map(a => `<article class="award rv">
+<figure class="award-fig">${a.image ? `<a href="${a.image}" target="_blank" rel="noopener"><img src="${a.image}" alt="${a.alt || a.title}" loading="lazy" width="960" height="600"></a>` : ''}<span class="award-rank">${a.rank || ''}</span></figure>
+<div class="award-body"><p class="award-when">${a.when || ''}</p><h3>${a.title}</h3><p class="award-org">${a.org || ''}</p>${a.text ? `<p class="award-text">${a.text}</p>` : ''}${a.link ? `<a class="award-link" href="${a.link.url}">${a.link.text} →</a>` : ''}</div>
+</article>`).join(''));
 set('schList', (S.scholarships || []).map(s => `<div class="pub"><span class="yr">${s.year}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join(''));
 set('outside', S.outside || '');
 

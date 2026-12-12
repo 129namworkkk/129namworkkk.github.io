@@ -36,3 +36,7 @@ No build step: open `index.html` in a browser to preview it on your computer.
 **Gắn file CV:** tải file PDF vào `assets/cv`, rồi sửa `cv: "assets/cv/ten-file.pdf"`. Khi chưa có CV, nút Download CV tự ẩn.
 
 **Nếu trang bị trắng sau khi sửa:** thường là do thiếu một dấu phẩy hoặc dấu nháy trong `content.js`. Mở tab **History** của file để xem lần sửa gần nhất, hoặc nhờ Claude sửa giúp.
+
+## Thêm giải thưởng
+
+Trong `content.js`, mục `awards`: chép một khối `{ ... }` có sẵn lên đầu danh sách rồi sửa `rank` (chữ trên huy hiệu, ví dụ "2nd"), `title`, `org`, `when`, `text`. Ảnh để trong `assets/img/` rồi ghi đường dẫn vào `image` (để `""` nếu không có ảnh). `link` là tuỳ chọn.
