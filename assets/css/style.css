@@ -206,3 +206,4 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .award-link:hover{text-decoration:underline}
 @media(max-width:760px){.awards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.award,.award-fig img{transition:none}}
+.plink{color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-color:var(--pastel);text-underline-offset:3px}.plink:hover{text-decoration-color:var(--blue)}

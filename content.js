@@ -102,7 +102,7 @@ window.SITE = {
       title: "Charlie – Surgical Video Intelligence",
       meta: "Third prize · Vinmec Innovation Challenge 2026",
       art: "video",
-      text: "With Nguyen Huynh Thien Kim. Charlie turns robotic surgery video into instrument–verb–target text for training review, designed to sit alongside FHIR records (TW Core IG). Third prize in the MedTech Innovation track of the Vinmec Innovation Challenge 2026; also presented at DevFest Cloud Hanoi.",
+      text: "With <a class=\"plink\" href=\"https://www.linkedin.com/in/kimnguyen2002/\" target=\"_blank\" rel=\"noopener\">Nguyen Huynh Thien Kim</a>. Charlie turns robotic surgery video into instrument–verb–target text for training review, designed to sit alongside FHIR records (TW Core IG). Third prize in the MedTech Innovation track of the Vinmec Innovation Challenge 2026; also presented at DevFest Cloud Hanoi.",
       tags: ["Computer vision", "FHIR", "Surgical training"],
       link: ""
     }
@@ -231,7 +231,7 @@ window.SITE = {
       title: "Third Prize, MedTech Innovation",
       org: "Vinmec Innovation Challenge 2026 · Hanoi",
       when: "28–29 Nov 2026",
-      text: "For Charlie – Surgical Video Intelligence, built with Nguyen Huynh Thien Kim. Held at the Vinmec Annual Conference on Medical Innovation and Healthcare Models.",
+      text: "For Charlie – Surgical Video Intelligence, built with <a class=\"plink\" href=\"https://www.linkedin.com/in/kimnguyen2002/\" target=\"_blank\" rel=\"noopener\">Nguyen Huynh Thien Kim</a>. Held at the Vinmec Annual Conference on Medical Innovation and Healthcare Models.",
       image: "assets/img/award-vinmec.webp",
       alt: "Third Prize certificate and trophy, MedTech Innovation, Vinmec Innovation Challenge 2026",
       link: { text: "See the project", url: "#work" }
