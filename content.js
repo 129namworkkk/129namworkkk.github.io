@@ -30,7 +30,7 @@ window.SITE = {
 
   quickFacts: [
     { label: "Now",      text: "MSc student, NTU" },
-    { label: "Learning", text: "virtual cell models of cancer" },
+    { label: "Learning", text: "ML/DL on multi-omics data to understand mechanisms and make predictions for drug discovery" },
     { label: "Based in", text: "Taipei, Taiwan" }
   ],
 
