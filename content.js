@@ -42,7 +42,7 @@ window.SITE = {
     paragraphs: [
       "Bioinformatics and computer science have given me far more than technical skills. They opened doors to many new research directions, and the ones I care most about are genomics, drug discovery, personalised medicine and multi-omics.",
       "I started out in bacterial genomics. My undergraduate thesis at VNU-HCMUS looked at antibiotic resistance in <em>Aeromonas</em> isolated in the Mekong Delta, both in the lab and in genome data. Along the way I learned molecular dynamics and docking, and contributed to a few co-authored papers.",
-      "At Pythia Biosciences I curated public scRNA-seq, spatial and CITE-seq datasets so other people could analyse them. Now I'm a master's student in Smart Medicine and Health Informatics at NTU, on an INTENSE Scholarship.",
+      "At <a class='plink' href='https://www.pythiabio.com/' target='_blank' rel='noopener'>Pythia Biosciences</a>, a company that builds multi-omics analysis software, I curated public scRNA-seq, spatial and CITE-seq datasets so other people could analyse them. Now I'm a master's student in Smart Medicine and Health Informatics at NTU, on an INTENSE Scholarship.",
       "The question I keep coming back to: how do tumour cells move from treatment-naive to drug-tolerant to resistant, and what do their neighbours in the tissue have to do with it?"
     ],
     steps: [
@@ -56,24 +56,6 @@ window.SITE = {
   // art: kiểu hình minh hoạ — "cells", "spatial", "genome", "grid", "video", "protein", "bars"
   // link: để "" nếu chưa có trang riêng
   projects: [
-    {
-      title: "Cell states in EGFR-mutant lung and ovarian cancer",
-      meta: "Ongoing · master's research",
-      art: "cells",
-      text: "Building a reference of tumour cell states from patient scRNA-seq, following cells from treatment-naive through drug-tolerant to resistant. Spatial data comes next, then a virtual cell model for testing treatments in silico.",
-      tags: ["scRNA-seq", "Spatial", "Machine learning"],
-      link: ""
-    },
-    {
-      title: "Distance from the tumour–stroma border in serous ovarian cancer",
-      meta: "Course project · 2026",
-      art: "spatial",
-      image: "assets/img/signed-distance.webp",
-      imageAlt: "Map of signed distance to the tumour–stroma interface on a Visium HD section: stroma in blue, tumour in red",
-      text: "On a Visium HD section of serous ovarian carcinoma, I traced the tumour–stroma interface and gave every 8 µm bin a signed distance to it: positive inside tumour, negative in stroma. The section held about 286,000 tumour bins and 183,000 stromal bins along roughly 434 mm of interface. Grouping bins into 20 µm bands, from 50 µm deep in the stroma to 50 µm inside the tumour, lets cell types and expression programmes be compared as a function of distance from the border rather than by compartment alone.",
-      tags: ["Visium HD", "Spatial statistics", "Tumour microenvironment"],
-      link: ""
-    },
     {
       title: "Antibiotic resistance in Mekong Delta Aeromonas",
       meta: "BSc thesis · 2023–25",
@@ -94,7 +76,7 @@ window.SITE = {
       title: "Single-cell data curation",
       meta: "Pythia Biosciences · 2025–26",
       art: "grid",
-      text: "Curated and harmonised public GEO scRNA-seq, spatial and CITE-seq datasets into analysis-ready h5ad objects with standardised metadata.",
+      text: "At <a class='plink' href='https://www.pythiabio.com/' target='_blank' rel='noopener'>Pythia Biosciences</a>, I curated and harmonised public GEO scRNA-seq, spatial and CITE-seq datasets into analysis-ready h5ad objects with standardised metadata, for the company's C-DIAM Multi-omics Studio platform.",
       tags: ["GEO", "h5ad", "Metadata"],
       link: ""
     },
@@ -121,13 +103,13 @@ window.SITE = {
   experience: [
     {
       role: "Data Curator",
-      org: "Pythia Biosciences",
+      org: "<a class='plink' href='https://www.pythiabio.com/' target='_blank' rel='noopener'>Pythia Biosciences</a>",
       type: "Contract · Remote",
       logo: "PB",
       start: "2025-10", end: "2026-08",
       location: "San Diego, California, United States",
       points: [
-        "Curated and harmonised public GEO scRNA-seq, spatial transcriptomic and CITE-seq datasets from 10x Genomics platforms.",
+        "Curated and harmonised public GEO scRNA-seq, spatial transcriptomic and CITE-seq datasets from 10x Genomics platforms for C-DIAM Multi-omics Studio, Pythia's multi-omics analysis platform.",
         "Standardised metadata and ran QC preprocessing so the data could be reused reliably downstream."
       ],
       skills: ["scRNA-seq", "Spatial transcriptomics", "CITE-seq", "Data curation"]
