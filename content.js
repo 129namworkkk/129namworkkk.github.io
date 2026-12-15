@@ -108,11 +108,11 @@ window.SITE = {
     }
   ],
 
-  // ---------- Virtual cell (mô phỏng tương tác) ----------
-  virtualCell: {
-    title: ["A virtual cell,", "in miniature."],
-    intro: "This is the question behind my master's project, shrunk down to one cell you can play with. Add growth factor and follow the signal from the receptor to the nucleus, where genes switch on and new protein is made. Then add osimertinib: the signal drops, and if you wait, a few receptors mutate and escape the drug. The real model is meant to answer this kind of question from patient data.",
-    note: "The demo runs on simple hand-written rules, not on the trained model or real data."
+  // ---------- Spatial (lát cắt mô tương tác) ----------
+  spatial: {
+    title: ["A tissue section,", "gene by gene."],
+    intro: "A small piece of lung, laid out the way an imaging-based spatial assay shows it: each dot is one transcript, each outline one cell. Switch genes off to see what depends on them. Every cell is called again from the genes left on, so the cell-type counts and the neighbourhood map move with each change.",
+    note: "The section is simulated in your browser to resemble imaging-based spatial data. It is not from a real sample."
   },
 
   // ---------- Kinh nghiệm (hiển thị kiểu LinkedIn) ----------
