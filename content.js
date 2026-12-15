@@ -6,7 +6,7 @@
 
   Quy tắc nhỏ khi sửa:
   - Chữ nằm giữa hai dấu nháy: "như thế này". Nếu trong chữ có dấu nháy kép,
-    viết là \" (ví dụ: "a \"virtual cell\"").
+    viết là \" (ví dụ: "a \"spatial map\"").
   - Mỗi mục trong danh sách cách nhau bằng dấu phẩy.
   - Có thể dùng <em>chữ nghiêng</em> cho tên loài, ví dụ <em>Aeromonas</em>.
   - Sửa xong, bấm "Commit changes" trên GitHub. Khoảng 1 phút sau trang tự cập nhật.
@@ -17,7 +17,7 @@ window.SITE = {
   // ---------- Phần đầu trang ----------
   greeting: "Hi, I'm",
   name: ["Phan", "Hoang Nam"],               // hai dòng của tên
-  role: "Bioinformatics · virtual cell",
+  role: "Bioinformatics · multi-omics",
   lead: "Master's student at National Taiwan University. I work across genomics, single-cell and spatial transcriptomics and molecular dynamics. Right now I'm studying how tumour cells become drug-tolerant.",
   bigWord: ["MULTI", "OMICS"],               // chữ xanh khổng lồ phía sau ảnh
 
@@ -48,7 +48,7 @@ window.SITE = {
     steps: [
       { title: "Map the states", text: "A reference of cell types and tumour cell states from patient scRNA-seq." },
       { title: "Add the tissue", text: "Spatial data to see which cells sit together and which signals pass between them." },
-      { title: "Then model it",  text: "A disease-level virtual cell, for trying treatments before going to the lab." }
+      { title: "Perturb it",     text: "Knock genes out in silico and follow how the change spreads through the tissue." }
     ]
   },
 
@@ -90,11 +90,11 @@ window.SITE = {
     }
   ],
 
-  // ---------- Spatial (lát cắt mô tương tác) ----------
+  // ---------- Perturb-spatial map (mô phỏng tương tác) ----------
   spatial: {
-    title: ["A tissue section,", "gene by gene."],
-    intro: "A small piece of lung, laid out the way an imaging-based spatial assay shows it: each dot is one transcript, each outline one cell. Switch genes off to see what depends on them. Every cell is called again from the genes left on, so the cell-type counts and the neighbourhood map move with each change.",
-    note: "The section is simulated in your browser to resemble imaging-based spatial data. It is not from a real sample."
+    title: ["Perturb a gene,", "map the ripple."],
+    intro: "A small piece of lung with a simple causal gene network running in every cell. Knock a gene out in one spot and the change travels two ways: inside cells along regulatory links, and between cells as secreted signals diffuse to their neighbours. Pick a gene, click where to knock it out, and watch which genes move and how far the effect reaches.",
+    note: "The tissue and the gene network are simulated and hand-written for illustration. The numbers are not predictions from a trained model or from real data."
   },
 
   // ---------- Kinh nghiệm (hiển thị kiểu LinkedIn) ----------

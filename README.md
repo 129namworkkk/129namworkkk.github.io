@@ -1,6 +1,6 @@
 # Phan Hoang Nam · portfolio
 
-Personal portfolio site: genomics, single-cell and spatial transcriptomics, molecular dynamics, and virtual cell models of cancer.
+Personal portfolio site: genomics, single-cell and spatial transcriptomics, molecular dynamics and multi-omics analysis.
 
 Live site: https://129namworkkk.github.io
 
